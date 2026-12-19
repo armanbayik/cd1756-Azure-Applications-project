@@ -70,11 +70,11 @@ def login():
             if user is not None:
                 app.logger.warning(f"{user} failed to login")
             return redirect(url_for('login'))
+        app.logger.warning(f"{user} successfully logged in")
         login_user(user, remember=form.remember_me.data)
         next_page = request.args.get('next')
         if not next_page or url_parse(next_page).netloc != '':
             next_page = url_for('home')
-        app.logger.warning(f"{user} successfully logged in")
         return redirect(next_page)
     session["state"] = str(uuid.uuid4())
     auth_url = _build_auth_url(scopes=Config.SCOPE, state=session["state"])
