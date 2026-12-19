@@ -32,7 +32,7 @@ class Config(object):
 
     CLIENT_ID = "4cec741c-d7af-44f5-a5d8-25f9d78f14e0"
 
-    REDIRECT_PATH = "https://azure-applications-project-deployment.azurewebsites.net/getAToken"  # Used to form an absolute URL; must match to app's redirect_uri set in AAD
+    REDIRECT_PATH = "/getAToken"  # Used to form an absolute URL; must match to app's redirect_uri set in AAD
 
     # You can find the proper permission names from this document
     # https://docs.microsoft.com/en-us/graph/permissions-reference
