@@ -70,8 +70,8 @@ def login():
             if user is not None:
                 app.logger.warning(f"{user} failed to login")
             return redirect(url_for('login'))
-        app.logger.warning(f"{user} successfully logged in")
         login_user(user, remember=form.remember_me.data)
+        app.logger.warning(f"{user} successfully logged in")
         next_page = request.args.get('next')
         if not next_page or url_parse(next_page).netloc != '':
             next_page = url_for('home')
@@ -90,11 +90,13 @@ def authorized():
         cache = _load_cache()
         result = _build_msal_app(cache=cache).acquire_token_by_authorization_code(request.args['code'], scopes=Config.SCOPE, redirect_uri=url_for('authorized', _external=True, _scheme='https'))
         if "error" in result:
+            app.logger.warning(f"{user} failed to login")
             return render_template("auth_error.html", result=result)
         session["user"] = result.get("id_token_claims")
         # Note: In a real app, we'd use the 'name' property from session["user"] below
         # Here, we'll use the admin username for anyone who is authenticated by MS
         user = User.query.filter_by(username="admin").first()
+        app.logger.warning(f"{user} successfully logged in")
         login_user(user)
         _save_cache(cache)
     return redirect(url_for('home'))
